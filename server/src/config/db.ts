@@ -3,7 +3,7 @@ import { env } from './env.js';
 
 export async function connectDb(): Promise<void> {
   mongoose.set('strictQuery', true);
-  await mongoose.connect(env.MONGODB_URI, { serverSelectionTimeoutMS: 5000 });
+  await mongoose.connect(env.MONGODB_URI, { serverSelectionTimeoutMS: 30000 });
 }
 
 export function dbState(): 'connected' | 'connecting' | 'disconnected' | 'disconnecting' {
