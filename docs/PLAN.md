@@ -31,11 +31,12 @@ Source of truth for requirements: `CLAUDE.md`.
 - [x] Client calls health and shows loading/error/ok
 - [ ] Owner: set `server/.env`, run both apps (see below)
 
-### Phase 2 — Models and seed
-- [ ] Mongoose models + indexes (users, roomtypes, accommodationunits, bookings, facilities, faqs, pages, offers, media, auditlogs)
-- [ ] `npm run seed` (4–6 room types, units, 8 facilities, 8–12 FAQs, draft policy pages)
-- [ ] `npm run seed:admin` from env vars
-- [ ] `docs/DATABASE.md`
+### Phase 2 — Models and seed (code done, pending owner verification)
+- [x] Mongoose models + indexes (users, roomtypes, accommodationunits, bookings, facilities, faqs, pages, offers, media, auditlogs)
+- [x] `npm run seed` (4–6 room types, units, 8 facilities, 8–12 FAQs, draft policy pages)
+- [x] `npm run seed:admin` from env vars (owner must run it)
+- [x] `docs/DATABASE.md`
+- [x] EUR base currency stored in cents; ExchangeRate model for display-only conversion
 
 ### Phase 3 — Auth
 - [ ] express-session + connect-mongo, regenerate on login, destroy on logout
@@ -46,6 +47,7 @@ Source of truth for requirements: `CLAUDE.md`.
 
 ### Phase 4 — Public content
 - [ ] `/room-types`, `/facilities`, `/faqs`, `/pages/:slug`, `/offers`
+- [ ] `/currencies` (rates) + exchange-rate refresh job; country -> currency map
 - [ ] Stay list + detail pages with loading/empty/error states
 
 ### Phase 5 — Booking engine
@@ -62,6 +64,7 @@ Source of truth for requirements: `CLAUDE.md`.
 
 ### Phase 7 — Public design
 - [ ] Tokens, typography, layout, nav, footer; every route live; mobile menu
+- [ ] Country/currency selector (default EUR, remembered per guest); prices shown as approx. conversion, charged in EUR
 
 ### Phase 8 — 3D
 - [ ] Define dimensions, floors, camera path, GLB naming
