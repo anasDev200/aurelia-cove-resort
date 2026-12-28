@@ -8,23 +8,23 @@ describe('model validation', () => {
   it('rejects a booking whose checkOut is not after checkIn', () => {
     const b = new Booking({
       bookingReference: 'AC-TEST', user: oid(), roomType: oid(), unit: oid(),
-      checkIn: new Date('2027-06-10'), checkOut: new Date('2027-06-10'), nightCount: 1, adults: 1,
+      checkIn: new Date('2027-06-10'), checkOut: new Date('2027-06-10'), nightCount: 1, adults: 1, checkInAt: new Date('2027-06-10T13:00:00Z'),
       guestDetails: { name: 'Test Guest', email: 'guest@example.test' },
       nightlyPriceSnapshot: 10000, subtotal: 10000, total: 10000,
     });
     expect(b.validateSync()?.errors.checkOut).toBeDefined();
   });
 
-  it('accepts an adjacent-stay style booking and defaults to EUR / confirmed / unpaid', () => {
+  it('accepts an adjacent-stay style booking and defaults to EUR / pending_payment / unpaid', () => {
     const b = new Booking({
       bookingReference: 'AC-TEST', user: oid(), roomType: oid(), unit: oid(),
-      checkIn: new Date('2027-06-10'), checkOut: new Date('2027-06-12'), nightCount: 2, adults: 2,
+      checkIn: new Date('2027-06-10'), checkOut: new Date('2027-06-12'), nightCount: 2, adults: 2, checkInAt: new Date('2027-06-10T13:00:00Z'),
       guestDetails: { name: 'Test Guest', email: 'guest@example.test' },
       nightlyPriceSnapshot: 10000, subtotal: 20000, total: 20000,
     });
     expect(b.validateSync()).toBeUndefined();
     expect(b.currency).toBe('EUR');
-    expect(b.bookingStatus).toBe('confirmed');
+    expect(b.bookingStatus).toBe('pending_payment');
     expect(b.paymentStatus).toBe('unpaid');
   });
 

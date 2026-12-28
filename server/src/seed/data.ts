@@ -5,6 +5,8 @@ export const settings = {
   key: 'main',
   resortName: 'Aurelia Cove Resort',
   baseCurrency: 'EUR',
+  taxRatePercent: 10, // placeholder: the owner sets the real rate for the resort's country
+  noShowAlertMinutes: 120,
   timezone: 'Europe/Rome', // placeholder until the owner confirms the location
   checkInTime: '15:00', // placeholder
   checkOutTime: '11:00', // placeholder
@@ -22,7 +24,7 @@ const amenitiesBase = ['Air conditioning', 'Free Wi-Fi', 'Safe', 'Daily housekee
 
 export const roomTypes = [
   {
-    name: 'Standard Room', slug: 'standard-room', category: 'room',
+    name: 'Standard Room', slug: 'standard-room', serviceChargePercent: 5, category: 'room',
     shortDescription: 'A calm, well-lit room for one or two guests.',
     description: 'A compact room with a queen bed, a writing desk and a window over the gardens. Suited to short stays and solo travellers.',
     maxAdults: 2, maxChildren: 1, maxGuests: 3, bedConfiguration: '1 queen bed', roomSize: 24,
@@ -30,7 +32,7 @@ export const roomTypes = [
     floors: [1, 1, 2, 2, 2, 3], prefix: 'S',
   },
   {
-    name: 'Deluxe Room', slug: 'deluxe-room', category: 'room',
+    name: 'Deluxe Room', slug: 'deluxe-room', serviceChargePercent: 6, category: 'room',
     shortDescription: 'More space, a seating area and views toward the pool.',
     description: 'A larger room with a king bed, a lounge corner and a bathroom with a soaking tub. Rooms face the pool terrace or the gardens.',
     maxAdults: 2, maxChildren: 2, maxGuests: 4, bedConfiguration: '1 king bed + sofa bed', roomSize: 34,
@@ -38,7 +40,7 @@ export const roomTypes = [
     floors: [2, 2, 3, 3, 3, 4], prefix: 'D',
   },
   {
-    name: 'Premium Suite', slug: 'premium-suite', category: 'suite',
+    name: 'Premium Suite', slug: 'premium-suite', serviceChargePercent: 8, category: 'suite',
     shortDescription: 'A separate living room and a private terrace.',
     description: 'A one-bedroom suite with a living room, dressing area and a terrace. Designed for longer stays and for guests who want room to spread out.',
     maxAdults: 2, maxChildren: 2, maxGuests: 4, bedConfiguration: '1 king bed + sofa bed', roomSize: 52,
@@ -46,7 +48,7 @@ export const roomTypes = [
     floors: [3, 4, 4], prefix: 'P',
   },
   {
-    name: 'Family Suite', slug: 'family-suite', category: 'suite',
+    name: 'Family Suite', slug: 'family-suite', serviceChargePercent: 8, category: 'suite',
     shortDescription: 'Two bedrooms connected by a shared living space.',
     description: 'A two-bedroom suite with a shared living area, built for families. One bedroom has a king bed; the other has twin beds.',
     maxAdults: 4, maxChildren: 3, maxGuests: 6, bedConfiguration: '1 king bed + 2 twin beds', roomSize: 68,
@@ -54,7 +56,7 @@ export const roomTypes = [
     floors: [2, 3, 4], prefix: 'F',
   },
   {
-    name: 'Private Apartment', slug: 'private-apartment', category: 'apartment',
+    name: 'Private Apartment', slug: 'private-apartment', serviceChargePercent: 10, category: 'apartment',
     shortDescription: 'A residence with its own kitchen and garden terrace.',
     description: 'A private one-bedroom apartment with a full kitchen, a dining table and a garden terrace. Intended for stays of a week or longer.',
     maxAdults: 3, maxChildren: 2, maxGuests: 5, bedConfiguration: '1 king bed + sofa bed', roomSize: 85,
@@ -95,5 +97,5 @@ export const pages = [
   { slug: 'about', title: 'About Aurelia Cove', isDraft: true, body: 'Aurelia Cove is a resort of classical architecture, quiet gardens and still water, with private residences alongside the hotel rooms. The owner will replace this text with the resort\'s own story.' },
   { slug: 'privacy-policy', title: 'Privacy Policy', isDraft: true, body: draftNote + 'We collect your name, email, phone number and booking details to manage your reservation and contact you about it. We use a necessary session cookie to keep you signed in; we do not use advertising or analytics cookies. Booking records are kept as needed to run the resort and meet legal obligations. Contact the resort to ask about your data.' },
   { slug: 'terms', title: 'Terms and Conditions', isDraft: true, body: draftNote + 'These terms cover reservations, guest responsibilities, prices and taxes, availability, property rules, changes, cancellations, liability and how to raise a dispute. Final wording will be added after legal review.' },
-  { slug: 'cancellation-policy', title: 'Cancellation Policy', isDraft: true, body: draftNote + 'The cancellation window and any refund rules have not been set by the owner yet. They will be published here and shown before you confirm a booking.' },
+  { slug: 'cancellation-policy', title: 'Cancellation Policy', isDraft: true, body: draftNote + 'Cancelling: you can cancel a confirmed booking yourself at any time up to the check-in time on the first day of your stay, including on the same day. You get a full refund of everything you paid, to the card you used. After the check-in time has passed the booking can no longer be cancelled online and is not refunded. If you do not arrive: the resort contacts you on the email and phone number in your booking to find out whether you are still coming. A booking marked as a no-show is not refunded. Payment: you pay the full amount online when you book. Prices are in euros. Before you pay, the booking page shows the nightly rate, the room service charge, the tax and the total, and the total is exactly what is charged. Currency conversions shown for other currencies are estimates only. Minimum stay is one night. The booking is confirmed only once the payment has gone through; an unpaid booking holds the room for a short time and is then released.' },
 ];

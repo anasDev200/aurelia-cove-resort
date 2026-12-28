@@ -1,4 +1,5 @@
 import { Link, useParams } from 'react-router-dom';
+import { AvailabilityForm } from '../components/booking/AvailabilityForm';
 import { Price } from '../components/common/Price';
 import { RoomImage } from '../components/common/RoomImage';
 import { ErrorBox, isNotFound, Loading, NotFoundCard } from '../components/common/states';
@@ -38,7 +39,8 @@ export default function RoomDetailPage() {
             <dt>Sleeps</dt><dd>up to {r.maxGuests} ({r.maxAdults} adults{r.maxChildren > 0 ? `, ${r.maxChildren} children` : ''})</dd>
             <dt>Beds</dt><dd>{r.bedConfiguration}</dd>
           </dl>
-          <p className="hint">Online booking is not open yet. Prices shown are per night and charged in euro.</p>
+          <h2>Book this stay</h2>
+          <AvailabilityForm slug={r.slug} />
         </aside>
       </div>
     </article>

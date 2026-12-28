@@ -70,14 +70,14 @@ describe('stay page', () => {
 });
 
 describe('room detail', () => {
-  it('shows the details and an honest note that online booking is not open', async () => {
+  it('shows the details and the availability form', async () => {
     mockApi({ 'GET /room-types/deluxe-room': () => ok({ roomType: { ...room(), description: 'First paragraph.\n\nSecond paragraph.', amenities: ['Wi-Fi', 'Balcony'] } }) });
     renderApp('/stay/deluxe-room');
     expect(await screen.findByRole('heading', { name: 'Deluxe Room' })).toBeInTheDocument();
     expect(screen.getByText('Second paragraph.')).toBeInTheDocument();
     expect(screen.getByText('Balcony')).toBeInTheDocument();
     expect(screen.getByText(/up to 3 \(2 adults, 1 children\)/)).toBeInTheDocument();
-    expect(screen.getByText(/Online booking is not open yet/)).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Check availability' })).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: /book/i })).not.toBeInTheDocument(); // no dead buttons
   });
 

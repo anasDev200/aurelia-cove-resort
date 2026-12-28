@@ -23,6 +23,8 @@ const bookingSchema = new Schema(
     roomType: { type: Schema.Types.ObjectId, ref: 'RoomType', required: true },
     unit: { type: Schema.Types.ObjectId, ref: 'AccommodationUnit', required: true },
     // Stored as UTC midnight of the calendar date in the resort timezone. checkOut is exclusive.
+    checkInAt: { type: Date, required: true }, // exact instant of check-in time in the resort timezone; cancellation cutoff
+    holdExpiresAt: { type: Date }, // while pending_payment the unit is held until this moment
     checkIn: { type: Date, required: true },
     checkOut: {
       type: Date,
@@ -46,6 +48,9 @@ const bookingSchema = new Schema(
     currency: { type: String, default: BASE_CURRENCY, enum: [BASE_CURRENCY] },
     nightlyPriceSnapshot: money,
     subtotal: money,
+    serviceCharge: { type: Number, default: 0, min: 0, validate: Number.isInteger },
+    serviceChargePercentSnapshot: { type: Number, default: 0 },
+    taxRatePercentSnapshot: { type: Number, default: 0 },
     taxes: { type: Number, default: 0, min: 0, validate: Number.isInteger },
     discount: { type: Number, default: 0, min: 0, validate: Number.isInteger },
     total: money,
@@ -56,9 +61,17 @@ const bookingSchema = new Schema(
       total: { type: Number, min: 0 },
       rateDate: Date,
     },
-    bookingStatus: { type: String, enum: BOOKING_STATUSES, default: 'confirmed', required: true },
+    bookingStatus: { type: String, enum: BOOKING_STATUSES, default: 'pending_payment', required: true },
     paymentStatus: { type: String, enum: PAYMENT_STATUSES, default: 'unpaid', required: true },
-    paymentMethod: { type: String, enum: ['pay_at_property', 'online', 'bank_transfer'], default: 'pay_at_property' },
+    paymentMethod: { type: String, enum: ['online'], default: 'online' },
+    payment: {
+      provider: { type: String, enum: ['stripe'] },
+      intentId: { type: String },
+      paidAt: Date,
+      refundId: String,
+      refundedAt: Date,
+      refundStatus: { type: String, enum: ['none', 'succeeded', 'failed'], default: 'none' },
+    },
     guestNote: { type: String, maxlength: 1000 },
     adminNote: { type: String, maxlength: 2000, select: false }, // never returned to guests
     cancellationPolicySnapshot: { type: Schema.Types.Mixed },
@@ -67,6 +80,19 @@ const bookingSchema = new Schema(
       cancelledBy: { type: Schema.Types.ObjectId, ref: 'User' },
       reason: { type: String, maxlength: 500 },
       refundAmount: { type: Number, min: 0 },
+    },
+    // Guest-did-not-arrive workflow
+    noShowAlertSentAt: Date,
+    arrivalInquiry: {
+      sentAt: Date,
+      sentBy: { type: Schema.Types.ObjectId, ref: 'User' },
+      tokenHash: { type: String, select: false },
+      tokenExpiresAt: Date,
+      response: {
+        reason: { type: String, enum: ['coming_late', 'changed_plans', 'problem', 'other'] },
+        message: { type: String, maxlength: 500 },
+        respondedAt: Date,
+      },
     },
     statusHistory: [
       new Schema(
@@ -88,6 +114,9 @@ bookingSchema.index({ unit: 1, bookingStatus: 1, checkIn: 1, checkOut: 1 });
 bookingSchema.index({ roomType: 1, checkIn: 1, checkOut: 1 });
 bookingSchema.index({ user: 1, createdAt: -1 });
 bookingSchema.index({ bookingStatus: 1, checkIn: 1 });
+bookingSchema.index({ bookingStatus: 1, checkInAt: 1 });
+bookingSchema.index({ 'arrivalInquiry.tokenHash': 1 }, { sparse: true });
+bookingSchema.index({ user: 1, bookingStatus: 1, holdExpiresAt: 1 });
 
 export type BookingDoc = InferSchemaType<typeof bookingSchema>;
 export const Booking = model('Booking', bookingSchema);

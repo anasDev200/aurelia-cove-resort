@@ -2,7 +2,8 @@ import { Navigate, Outlet, useLocation } from 'react-router-dom';
 import { useAuth } from './useAuth';
 
 /** Frontend gate for UX only. The API enforces access; this just avoids showing screens that would fail. */
-export function ProtectedRoute({ role }: { role?: 'admin' }) {
+/** `role="staff"` lets managers and admins in; `role="admin"` only admins. */
+export function ProtectedRoute({ role }: { role?: 'admin' | 'staff' }) {
   const { user, isLoading, error, refetch } = useAuth();
   const location = useLocation();
 
@@ -20,7 +21,8 @@ export function ProtectedRoute({ role }: { role?: 'admin' }) {
     const next = encodeURIComponent(location.pathname + location.search);
     return <Navigate to={`/login?next=${next}`} replace />;
   }
-  if (role && user.role !== role) {
+  const allowed = !role || (role === 'admin' ? user.role === 'admin' : user.role === 'manager' || user.role === 'admin');
+  if (!allowed) {
     return (
       <div className="card" role="alert">
         <h1>Access denied</h1>

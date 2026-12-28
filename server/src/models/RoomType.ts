@@ -36,6 +36,8 @@ const roomTypeSchema = new Schema(
     images: { type: [imageSchema], default: [] },
     // Integer minor units (cents) in BASE_CURRENCY.
     basePricePerNight: { type: Number, required: true, min: 0, validate: Number.isInteger },
+    // Percent added on top of the room total, set per room type (0-100, up to 2 decimals).
+    serviceChargePercent: { type: Number, default: 0, min: 0, max: 100 },
     currency: { type: String, default: BASE_CURRENCY, enum: [BASE_CURRENCY] },
     isPublished: { type: Boolean, default: false },
     isFeatured: { type: Boolean, default: false },

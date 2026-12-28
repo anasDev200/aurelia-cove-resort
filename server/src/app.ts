@@ -13,6 +13,7 @@ export function createApp(options: { rateLimit?: RateLimitOptions } = {}) {
   if (env.NODE_ENV === 'production') app.set('trust proxy', 1); // correct client IPs + secure cookies behind a proxy
   app.use(helmet());
   app.use(cors({ origin: [env.CLIENT_ORIGIN], credentials: true }));
+  app.use('/api/v1/webhooks/stripe', express.raw({ type: 'application/json', limit: '100kb' })); // raw bytes for signature checks
   app.use(express.json({ limit: '100kb' }));
   if (env.NODE_ENV !== 'test') {
     app.use(pinoHttp({ redact: ['req.headers.cookie', 'req.headers.authorization', 'req.headers["x-csrf-token"]'], serializers: { req: (r) => ({ method: r.method, url: r.url }), res: (r) => ({ statusCode: r.statusCode }) } }));
