@@ -55,3 +55,24 @@ All responses: `{ "success": true|false, "message": "...", "data": {} }`. Errors
 2. The email is sent in the background so response time does not reveal whether the address is registered.
 3. `POST /auth/reset-password` claims the token atomically (two simultaneous uses: one wins), sets the new password and sets `passwordChangedAt`, which logs out every session.
 4. Email uses SMTP (`SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `MAIL_FROM`). Outside production, without SMTP the link is printed in the server console. Tests never send real email.
+
+## Public content (no sign-in, no cookies, no CSRF)
+Successful responses carry `Cache-Control: public, max-age=30`. Errors are never cached.
+
+| Method | Path | Notes |
+|---|---|---|
+| GET | `/room-types` | Published, non-archived only, ordered by `sortOrder`. Optional `?category=room|suite|apartment|villa` (anything else: 400). Card fields only (no `description`/`amenities`). Prices are integer cents in EUR |
+| GET | `/room-types/:slug` | Full detail. Unknown, unpublished, archived or malformed slug: 404 |
+| GET | `/facilities` | Published only. `staffOnly: true` marks areas guests cannot enter (e.g. the kitchen) |
+| GET | `/faqs` | Published only, in order |
+| GET | `/pages/:slug` | `title`, plain-text `body`, `isDraft`, `updatedAt`. Unpublished/unknown: 404. The body is plain text; clients must not render it as HTML |
+| GET | `/offers` | Only offers that are published and currently between `validFrom` and `validTo` |
+| GET | `/settings` | Public subset: resort name, check-in/out times, timezone, hero, contact, social. 404 until seeded |
+| GET | `/currencies` | `{ base: "EUR", rates, countries: [{ code, currency }], fetchedAt, stale, attribution }`. Never fails: with no stored rates it returns `rates: { EUR: 1 }` and `stale: true` |
+
+### Currency
+- Prices are stored and **charged in EUR**. `/currencies` lets the client show an approximate conversion for the visitor's country.
+- Rates come from `open.er-api.com` (free, no key, about 160 currencies, attribution required: "Rates By Exchange Rate API"). Set `EXCHANGE_RATE_URL` to change provider.
+- A background job refreshes rates when the stored snapshot is older than 12 hours (checked every 6 hours). Responses are validated; a failed or suspicious response is ignored and the previous snapshot keeps serving. `stale` becomes `true` after 72 hours.
+- Manual refresh: `npm run rates:refresh -w server`.
+- A country is offered only if its currency is in the latest rates (`server/src/config/countries.ts`).
