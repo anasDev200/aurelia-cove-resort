@@ -38,12 +38,13 @@ Source of truth for requirements: `CLAUDE.md`.
 - [x] `docs/DATABASE.md`
 - [x] EUR base currency stored in cents; ExchangeRate model for display-only conversion
 
-### Phase 3 — Auth
-- [ ] express-session + connect-mongo, regenerate on login, destroy on logout
-- [ ] bcrypt, rate limit login/signup, CSRF token endpoint
-- [ ] `requireAuth`, `requireRole('admin')`
-- [ ] Client auth context (TanStack Query), login/signup, ProtectedRoute
-- [ ] Tests: guest vs admin access
+### Phase 3 — Auth (code done, pending owner verification)
+- [x] express-session + connect-mongo, regenerate on login, destroy on logout
+- [x] bcrypt, rate limit login/signup, CSRF token endpoint
+- [x] `requireAuth`, `requireRole('admin')`
+- [x] Client auth context (TanStack Query), login/signup, ProtectedRoute
+- [x] Tests: guest vs admin access
+- [x] Forgot/reset password by email (SMTP via Brevo; link printed in console when SMTP is unset)
 
 ### Phase 4 — Public content
 - [ ] `/room-types`, `/facilities`, `/faqs`, `/pages/:slug`, `/offers`

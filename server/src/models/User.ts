@@ -12,6 +12,8 @@ const userSchema = new Schema(
     preferredCurrency: { type: String, uppercase: true, trim: true, minlength: 3, maxlength: 3 },
     isActive: { type: Boolean, default: true },
     emailVerifiedAt: { type: Date },
+    // Sessions issued before this moment are rejected (set on password change).
+    passwordChangedAt: { type: Date },
   },
   { timestamps: true },
 );
