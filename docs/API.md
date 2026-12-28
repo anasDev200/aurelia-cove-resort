@@ -76,3 +76,21 @@ Successful responses carry `Cache-Control: public, max-age=30`. Errors are never
 - A background job refreshes rates when the stored snapshot is older than 12 hours (checked every 6 hours). Responses are validated; a failed or suspicious response is ignored and the previous snapshot keeps serving. `stale` becomes `true` after 72 hours.
 - Manual refresh: `npm run rates:refresh -w server`.
 - A country is offered only if its currency is in the latest rates (`server/src/config/countries.ts`).
+
+## Booking (Phase 5)
+All money is integer EUR cents. Errors use the standard envelope.
+
+| Method | Path | Notes |
+|---|---|---|
+| GET | `/availability?checkIn&checkOut&adults&children` | Public, never cached. `results[]` with `fits`, `availableUnits`, `available`, `quote` |
+| POST | `/bookings` | Signed in. Body: `roomTypeSlug, checkIn, checkOut, adults, children, phone, guestNote?, expectedTotal?`. Unknown fields rejected. 201 with `{ booking, clientSecret, quote }` (200 if the same pending booking is reused). Errors: 400 `VALIDATION_ERROR` / `CAPACITY_EXCEEDED`, 404, 409 `ROOM_UNAVAILABLE` / `PRICE_CHANGED` / `TOO_MANY_PENDING`, 503 `PAYMENTS_NOT_CONFIGURED` |
+| GET | `/bookings/my` | Own bookings, expired holds hidden |
+| GET | `/bookings/my/:reference` | Own booking only (others: 404). The unit is revealed only when confirmed |
+| POST | `/bookings/:reference/verify-payment` | Returns `result`: `confirmed`, `already_confirmed`, `not_paid`, `refunded`. 409 `PAYMENT_MISMATCH` |
+| POST | `/bookings/:reference/cancel` | Until check-in time, full refund if paid. 409 `CANCELLATION_NOT_ALLOWED` afterwards |
+| POST | `/webhooks/stripe` | Stripe only. Raw body, signature checked (400 if invalid). No session or CSRF |
+| GET | `/manager/arrivals` | manager or admin. Overdue guests with contact details |
+| POST | `/manager/bookings/:reference/arrived` / `send-inquiry` / `no-show` | manager or admin. `send-inquiry` 409 `TOO_EARLY`, 429 `ALREADY_SENT_RECENTLY` |
+| GET | `/arrival-response/:token` | Public (token is the credential). 400 `INVALID_TOKEN` |
+| POST | `/arrival-response` | Body `{ token, reason: coming_late|changed_plans|problem|other, message? }`. 409 if already answered |
+| PATCH | `/admin/settings` | admin. `{ taxRatePercent (0-50), noShowAlertMinutes (0-1440) }`, audited |

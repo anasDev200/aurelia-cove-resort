@@ -109,6 +109,10 @@ export const SiteSettings = model(
       checkInTime: { type: String, required: true, match: /^([01]\d|2[0-3]):[0-5]\d$/ },
       checkOutTime: { type: String, required: true, match: /^([01]\d|2[0-3]):[0-5]\d$/ },
       maxStayNights: { type: Number, default: 30, min: 1 },
+      // One tax rate for the resort's country, applied to room total + service charge.
+      taxRatePercent: { type: Number, default: 0, min: 0, max: 50 },
+      // Minutes after check-in time before managers are told a guest has not arrived.
+      noShowAlertMinutes: { type: Number, default: 120, min: 0, max: 1440 },
       hero: { title: String, subtitle: String, ctaLabel: String },
       contact: { address: String, phone: String, email: String },
       social: { instagram: String, facebook: String, x: String },

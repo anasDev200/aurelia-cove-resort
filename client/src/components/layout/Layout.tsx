@@ -36,7 +36,9 @@ export function Layout() {
         <nav aria-label="Account">
           {user ? (
             <>
+              <Link to="/my-bookings">My bookings</Link>
               <Link to="/my-account">{user.name}</Link>
+              {(user.role === 'manager' || user.role === 'admin') && <Link to="/manager/arrivals">Arrivals</Link>}
               {user.role === 'admin' && <Link to="/admin">Admin</Link>}
               <button className="link" onClick={onLogout} disabled={signingOut}>
                 {signingOut ? 'Signing out…' : 'Sign out'}

@@ -13,6 +13,11 @@ import RoomDetailPage from './pages/RoomDetailPage';
 import ExperiencesPage from './pages/ExperiencesPage';
 import FaqPage from './pages/FaqPage';
 import PolicyPage from './pages/PolicyPage';
+import BookPage from './pages/BookPage';
+import BookingPage from './pages/BookingPage';
+import MyBookingsPage from './pages/MyBookingsPage';
+import ManagerArrivalsPage from './pages/ManagerArrivalsPage';
+import ArrivalResponsePage from './pages/ArrivalResponsePage';
 import NotFoundPage from './pages/NotFoundPage';
 
 export default function App() {
@@ -32,8 +37,15 @@ export default function App() {
         <Route path="signup" element={<SignupPage />} />
         <Route path="forgot-password" element={<ForgotPasswordPage />} />
         <Route path="reset-password" element={<ResetPasswordPage />} />
+        <Route path="arrival-response" element={<ArrivalResponsePage />} />
         <Route element={<ProtectedRoute />}>
           <Route path="my-account" element={<MyAccountPage />} />
+          <Route path="my-bookings" element={<MyBookingsPage />} />
+          <Route path="book/:slug" element={<BookPage />} />
+          <Route path="booking/:reference" element={<BookingPage />} />
+        </Route>
+        <Route element={<ProtectedRoute role="staff" />}>
+          <Route path="manager/arrivals" element={<ManagerArrivalsPage />} />
         </Route>
         <Route element={<ProtectedRoute role="admin" />}>
           <Route path="admin" element={<AdminPage />} />

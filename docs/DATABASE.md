@@ -45,3 +45,10 @@ Sample values (prices, timezone `Europe/Rome`, check-in 15:00 / check-out 11:00,
 
 ## Tests use their own database
 `npm test` needs `MONGODB_TEST_URI` in `server/.env`: the same cluster is fine, but the database name **must end in `-test`** (e.g. `.../aurelia-test`). The test setup refuses to run otherwise and the tests delete data in that database. Sessions live in the `sessions` collection (TTL-expired by the store).
+
+## Phase 5 additions
+- `users.role`: `guest | manager | admin`.
+- `roomtypes.serviceChargePercent` (0-100, per room type). `sitesettings.taxRatePercent` (0-50), `sitesettings.noShowAlertMinutes` (default 120).
+- `accommodationunits.lockVersion`: incremented inside the booking transaction so concurrent bookings of one unit conflict.
+- `bookings`: `checkInAt` (exact UTC instant of check-in, the cancellation and no-show cutoff), `holdExpiresAt`, `serviceCharge`, `serviceChargePercentSnapshot`, `taxRatePercentSnapshot`, `payment { provider, intentId, paidAt, refundId, refundedAt, refundStatus }`, `noShowAlertSentAt`, `arrivalInquiry { sentAt, sentBy, tokenHash (hidden), tokenExpiresAt, response }`. Default status is `pending_payment`.
+- New indexes: `{ bookingStatus, checkInAt }`, sparse `arrivalInquiry.tokenHash`, `{ user, bookingStatus, holdExpiresAt }`.

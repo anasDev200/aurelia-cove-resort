@@ -14,6 +14,9 @@ const schema = z
     SESSION_MAX_AGE_DAYS: z.coerce.number().int().min(1).max(90).default(7),
     BCRYPT_ROUNDS: z.coerce.number().int().min(4).max(15).default(12),
     EXCHANGE_RATE_URL: z.string().url().default('https://open.er-api.com/v6/latest/EUR'),
+    STRIPE_SECRET_KEY: z.string().optional(),
+    STRIPE_WEBHOOK_SECRET: z.string().optional(),
+    BOOKING_HOLD_MINUTES: z.coerce.number().int().min(5).max(120).default(30),
     RESET_TOKEN_MINUTES: z.coerce.number().int().min(5).max(1440).default(60),
     // Email (optional). Without SMTP_* the reset link is printed in the server console outside production.
     SMTP_HOST: z.string().optional(),

@@ -54,11 +54,12 @@ Source of truth for requirements: `CLAUDE.md`.
 - [ ] Offers page, dining, gallery, contact: Phase 7
 
 ### Phase 5 — Booking engine
-- [ ] Availability service (overlap rule, maintenance excluded, adjacent stays OK)
-- [ ] Transactional unit allocation, unique reference, price snapshot
-- [ ] Booking create/list/detail/cancel, status history
-- [ ] Tests: overlap, capacity, dates, price, cancellation, **race condition**
-- [ ] `docs/BOOKING-FLOW.md`
+- [x] Availability service (overlap rule, maintenance excluded, adjacent stays OK)
+- [x] Transactional unit allocation, unique reference, price snapshot (service charge + tax)
+- [x] Booking create/list/detail/cancel, status history, Stripe test-mode payment, webhook
+- [x] No-show alerts to managers, "Send now" guest email, guest reply page
+- [x] Tests: overlap, capacity, dates, price, cancellation, payment edge cases, **race condition**
+- [x] `docs/BOOKING-FLOW.md`
 
 ### Phase 6 — Admin
 - [ ] Overview metrics, room type CRUD, unit CRUD, booking ops, calendar

@@ -7,7 +7,7 @@ export type SafeUser = {
   id: string;
   name: string;
   email: string;
-  role: 'guest' | 'admin';
+  role: 'guest' | 'manager' | 'admin';
   phone?: string | null;
   country?: string | null;
   preferredCurrency?: string | null;
