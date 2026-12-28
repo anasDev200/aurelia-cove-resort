@@ -24,6 +24,7 @@ MongoDB via Mongoose. Models live in `server/src/models/`.
 | AuditLog | auditlogs | append-only |
 | SiteSettings | sitesettings | one document, `key: 'main'`: timezone, check-in/out times, hero, contact |
 | ExchangeRate | exchangerates | display-only rates, 1 EUR = rate |
+| PasswordResetToken | passwordresettokens | SHA-256 hash of the emailed token, `expiresAt` TTL index, `usedAt` |
 | (sessions) | sessions | created by the session store in Phase 3 |
 
 ## Booking dates
@@ -41,3 +42,6 @@ npm run seed -w server          # settings, 5 room types, 20 units, 9 facilities
 npm run seed:admin -w server    # needs ADMIN_SEED_EMAIL and ADMIN_SEED_PASSWORD (12+ chars) in server/.env
 ```
 Sample values (prices, timezone `Europe/Rome`, check-in 15:00 / check-out 11:00, unit counts, floors) are **placeholders** for the owner to replace in the admin dashboard. No images, reviews or contact details are invented.
+
+## Tests use their own database
+`npm test` needs `MONGODB_TEST_URI` in `server/.env`: the same cluster is fine, but the database name **must end in `-test`** (e.g. `.../aurelia-test`). The test setup refuses to run otherwise and the tests delete data in that database. Sessions live in the `sessions` collection (TTL-expired by the store).

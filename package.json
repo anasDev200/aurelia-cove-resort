@@ -11,7 +11,7 @@
     "build": "npm run build -w client && npm run build -w server",
     "typecheck": "npm run typecheck -w server && npm run build -w client",
     "lint": "npm run lint -w client && npm run lint -w server",
-    "test": "npm run test -w server",
+    "test": "npm run test -w server && npm run test -w client",
     "format": "prettier --write \"**/*.{ts,tsx,json,md,css}\" --ignore-path .gitignore"
   },
   "devDependencies": {
