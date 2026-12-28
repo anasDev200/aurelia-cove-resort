@@ -3,6 +3,7 @@ import { MemoryRouter } from 'react-router-dom';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { vi } from 'vitest';
 import { AuthProvider } from '../features/auth/AuthContext';
+import { CurrencyProvider } from '../features/currency/CurrencyContext';
 import App from '../App';
 
 export type Handler = (body: unknown) => { status?: number; body: unknown };
@@ -12,6 +13,11 @@ export const ok = (data: unknown, status = 200) => ({ status, body: { success: t
 export const fail = (status: number, code: string, message: string, errors: unknown[] = []) => ({
   status,
   body: { success: false, message, code, errors },
+});
+export const eurOnly = { base: 'EUR', rates: { EUR: 1 }, countries: [{ code: 'DE', currency: 'EUR' }], fetchedAt: null, stale: true, attribution: 'Rates By Exchange Rate API' };
+export const withRates = (over: Record<string, unknown> = {}) => ({
+  base: 'EUR', rates: { EUR: 1, PKR: 300, USD: 1.1 }, fetchedAt: new Date().toISOString(), stale: false, attribution: 'Rates By Exchange Rate API',
+  countries: [{ code: 'DE', currency: 'EUR' }, { code: 'PK', currency: 'PKR' }, { code: 'US', currency: 'USD' }], ...over,
 });
 export const guest = { id: '1', name: 'Ada Guest', email: 'ada@example.test', role: 'guest', phone: null, country: null, preferredCurrency: null };
 
@@ -25,7 +31,11 @@ export function mockApi(routes: Routes) {
     calls.push({ key, body });
     const handler =
       routes[key] ??
-      (key === 'GET /auth/csrf' ? () => ok({ csrfToken: 'tok' }) : key === 'GET /auth/me' ? () => fail(401, 'UNAUTHENTICATED', 'Please sign in.') : undefined);
+      (key === 'GET /auth/csrf' ? () => ok({ csrfToken: 'tok' })
+        : key === 'GET /auth/me' ? () => fail(401, 'UNAUTHENTICATED', 'Please sign in.')
+        : key === 'GET /currencies' ? () => ok(eurOnly)
+        : key === 'GET /settings' ? () => fail(404, 'NOT_FOUND', 'Site settings not found.')
+        : undefined);
     if (!handler) throw new Error(`Unmocked request: ${key}`);
     const r = handler(body);
     return { status: r.status ?? 200, json: async () => r.body } as Response;
@@ -35,12 +45,14 @@ export function mockApi(routes: Routes) {
 }
 
 export function renderApp(path: string) {
-  const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+  const qc = new QueryClient({ defaultOptions: { queries: { retry: false, retryDelay: 0 } } });
   return render(
     <QueryClientProvider client={qc}>
       <MemoryRouter initialEntries={[path]}>
         <AuthProvider>
-          <App />
+          <CurrencyProvider>
+            <App />
+          </CurrencyProvider>
         </AuthProvider>
       </MemoryRouter>
     </QueryClientProvider>,

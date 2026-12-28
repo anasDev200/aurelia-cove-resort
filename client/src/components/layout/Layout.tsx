@@ -1,6 +1,8 @@
 import { useState } from 'react';
-import { Link, Outlet, useNavigate } from 'react-router-dom';
+import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../features/auth/useAuth';
+import { CountrySelect } from '../common/CountrySelect';
+import { Footer } from './Footer';
 
 export function Layout() {
   const { user, logout } = useAuth();
@@ -25,6 +27,12 @@ export function Layout() {
       <a className="skip" href="#main">Skip to content</a>
       <header className="site-header">
         <Link to="/" className="brand">Aurelia Cove</Link>
+        <nav aria-label="Main" className="main-nav">
+          <NavLink to="/stay">Stay</NavLink>
+          <NavLink to="/experiences">Experiences</NavLink>
+          <NavLink to="/faq">FAQ</NavLink>
+        </nav>
+        <CountrySelect />
         <nav aria-label="Account">
           {user ? (
             <>
@@ -45,6 +53,7 @@ export function Layout() {
       <main id="main" className="page">
         <Outlet />
       </main>
+      <Footer />
     </>
   );
 }

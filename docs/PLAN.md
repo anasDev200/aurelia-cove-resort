@@ -46,10 +46,12 @@ Source of truth for requirements: `CLAUDE.md`.
 - [x] Tests: guest vs admin access
 - [x] Forgot/reset password by email (SMTP via Brevo; link printed in console when SMTP is unset)
 
-### Phase 4 — Public content
-- [ ] `/room-types`, `/facilities`, `/faqs`, `/pages/:slug`, `/offers`
-- [ ] `/currencies` (rates) + exchange-rate refresh job; country -> currency map
-- [ ] Stay list + detail pages with loading/empty/error states
+### Phase 4 — Public content (code done, pending owner verification)
+- [x] `/room-types`, `/facilities`, `/faqs`, `/pages/:slug`, `/offers`, `/settings`
+- [x] `/currencies` (rates) + exchange-rate refresh job; country -> currency map
+- [x] Stay list + detail, experiences, FAQ, about/privacy/terms/cancellation pages with loading/empty/error states
+- [x] Country/currency selector; prices shown as approx. conversion, charged in EUR
+- [ ] Offers page, dining, gallery, contact: Phase 7
 
 ### Phase 5 — Booking engine
 - [ ] Availability service (overlap rule, maintenance excluded, adjacent stays OK)

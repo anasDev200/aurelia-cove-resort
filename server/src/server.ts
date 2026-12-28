@@ -1,6 +1,7 @@
 import { env } from './config/env.js';
 import { connectDb } from './config/db.js';
 import { createApp } from './app.js';
+import { startExchangeRateJob } from './jobs/exchangeRatesJob.js';
 
 const app = createApp();
 
@@ -13,6 +14,7 @@ async function connectWithRetry(): Promise<void> {
     try {
       await connectDb();
       console.log('MongoDB connected');
+      startExchangeRateJob();
       return;
     } catch (err) {
       console.error('MongoDB connection failed:', err instanceof Error ? err.message : err);

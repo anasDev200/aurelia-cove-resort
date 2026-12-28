@@ -11,6 +11,10 @@ export default function HomePage() {
     <section className="hero">
       <h1>Aurelia Cove Resort</h1>
       <p className="tag">Where architecture meets tranquility.</p>
+      <p className="actions">
+        <Link className="btn" to="/stay">View accommodation</Link>
+        <Link className="btn ghost" to="/experiences">Explore facilities</Link>
+      </p>
       {!user && (
         <p className="actions">
           <Link className="btn" to="/signup">Create account</Link>

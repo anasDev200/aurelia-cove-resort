@@ -11,7 +11,8 @@
     "lint": "eslint src tests",
     "test": "vitest run",
     "seed": "tsx src/seed/seed.ts",
-    "seed:admin": "tsx src/seed/seedAdmin.ts"
+    "seed:admin": "tsx src/seed/seedAdmin.ts",
+    "rates:refresh": "tsx src/jobs/refreshRates.ts"
   },
   "dependencies": {
     "bcrypt": "^6.0.0",
